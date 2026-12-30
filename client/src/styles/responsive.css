@@ -1,0 +1,8 @@
+@media (max-width: 800px) {
+  .shell { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto 1fr; }
+  .side { min-width: 0; }
+  .content { padding: 16px; }
+  .side { position: static !important; height: auto !important; }
+  .side nav { flex-direction: row !important; overflow-x: auto; white-space: nowrap; }
+  .two { grid-template-columns: 1fr !important; }
+}

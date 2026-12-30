@@ -1,0 +1,1 @@
+export const TABLE_STATUS = Object.freeze({ AVAILABLE: 'AVAILABLE', OCCUPIED: 'OCCUPIED', RESERVED: 'RESERVED' });

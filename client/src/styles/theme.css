@@ -1,0 +1,71 @@
+/* Staff screens. Admin, Floor and Kitchen share one look, built from the palette in variables.css. */
+:root { --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; --font: 'Inter', system-ui, sans-serif;
+  --radius: 16px; --shadow: 0 10px 28px rgb(0 79 102 / .08); }
+
+.shell h1, .waiter h1, .login h1 { font: 400 2.6rem/1.05 var(--serif); }
+.shell h2, .waiter h2 { font: 400 1.5rem/1.15 var(--serif); }
+.shell button, .waiter button, .login button { border-radius: 99px; font-weight: 600; transition: translate .2s, box-shadow .2s, filter .2s; }
+.shell button:not(:disabled):hover, .waiter button:not(:disabled):hover, .login button:hover { translate: 0 -1px; box-shadow: 0 6px 14px rgb(0 0 0 / .14); }
+.shell input, .shell select, .shell textarea, .waiter input, .waiter select, .login input { border-radius: 12px; background: var(--surface); color: var(--ink); }
+
+/* Admin and kitchen share the sidebar layout */
+.shell { grid-template-columns: 240px minmax(0, 1fr); background: var(--bg); color: var(--ink); }
+.side { background: var(--cerulean-deep); padding: 26px 14px; }
+.side strong { font: 400 1.7rem var(--serif); color: var(--light-yellow); }
+.side a { color: #d3eef2; border-radius: 99px; padding: 10px 16px; transition: background .2s, color .2s; }
+.side a:hover { background: rgb(255 255 255 / .1); color: #fff; }
+.side a.active { background: var(--vibrant-coral); color: var(--ink); font-weight: 700; }
+.content { padding: 32px 36px; gap: 22px; }
+.content > * { animation: staff-in .45s ease both; }
+.shell .card { padding: 22px; }
+.shell .stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.shell .stat { border-top: 4px solid var(--tropical-teal); }
+.shell:not(.kitchen) .stats .stat:first-child { background: var(--cerulean-dark); border-color: var(--cerulean-dark); color: #fff; }
+.shell:not(.kitchen) .stats .stat:first-child .muted { color: #d3eef2; }
+.stat strong { font: 400 2.5rem/1.1 var(--serif); }
+th { font-weight: 600; } tbody tr { transition: background .2s; } tbody tr:hover { background: rgb(0 175 185 / .08); }
+.badge { padding: 3px 10px; }
+
+/* Floor */
+.waiter { min-height: 100vh; background: var(--bg); color: var(--ink); }
+.waiter header { position: sticky; top: 0; z-index: 10; background: var(--cerulean-deep); color: var(--light-yellow); border: 0; padding: 14px 28px; }
+.waiter header strong { font: 400 1.6rem var(--serif); }
+.waiter header a { color: inherit; }
+.waiter nav a, .waiter header nav a { color: #d3eef2; border-radius: 99px; padding: 9px 18px; }
+.waiter nav a.active { background: var(--vibrant-coral); color: var(--ink); font-weight: 700; }
+.waiter main { padding-top: 28px; max-width: 1200px; animation: staff-in .45s ease both; }
+.waiter .grid { gap: 18px; }
+.waiter .stat, .waiter .card, .waiter .panel { border-radius: 18px; box-shadow: var(--shadow); padding: 18px; transition: translate .25s, box-shadow .25s; }
+.waiter a.stat:hover, .waiter button.table-tile:hover { translate: 0 -4px; box-shadow: 0 16px 30px rgb(0 79 102 / .16); }
+.waiter .stat b { font: 400 3rem/1 var(--serif); }
+.waiter button.table-tile { border-radius: 20px; padding: 18px; color: var(--ink); }
+.waiter .table-tile b { font: 400 1.7rem var(--serif); }
+.waiter .table-tile.occupied { background: #ffedde; } .waiter .table-tile.reserved { background: #ddf3f4; }
+.waiter a.button { border-radius: 99px; }
+.ready-toast p { border-color: var(--tropical-teal); }
+
+/* Kitchen: same colours as the rest of the staff screens, with larger type for reading at a distance. */
+.kitchen .side a.active { background: var(--vibrant-coral); color: var(--ink); }
+.kitchen .k-live.on { color: var(--brand); }
+.kitchen .k-stat strong, .kitchen .k-table { font-family: var(--serif); font-weight: 400; font-size: 2.7rem; }
+.kitchen .k-ticket { border-radius: 18px; transition: translate .25s; animation: staff-in .4s ease both; }
+.kitchen .k-ticket:hover { translate: 0 -3px; }
+
+/* Staff sign in */
+.login { background: linear-gradient(115deg, var(--cerulean-deep) 0 46%, var(--vibrant-coral) 46% 54%, var(--light-yellow) 54%); }
+.login-card { padding: 34px; border: 0; box-shadow: 0 30px 70px rgb(0 0 0 / .35); animation: staff-in .5s ease both; }
+
+@keyframes staff-in { from { opacity: 0; translate: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { .content > *, .waiter main, .kitchen .k-ticket, .login-card { animation: none; } }
+@media (max-width: 800px) { .side { padding: 14px; } .content { padding: 18px; } .waiter header { position: static; padding: 14px; } }
+.waiter main > h1 { margin-bottom: 18px; } .waiter main > h2 { margin: 30px 0 10px; }
+
+/* Logout must stay on screen, even on short or zoomed laptops: the menu scrolls, the button does not. */
+.side { gap: 10px; padding-block: 18px; overflow: hidden; }
+.side nav { flex: 1; min-height: 0; overflow-y: auto; }
+.side a { padding-block: 8px; }
+.side .who { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 0 4px; color: #d3eef2; }
+.side .who a.logout, .waiter header a.logout { display: block; text-align: center; text-decoration: none; font-weight: 700; border: 1px solid currentColor; border-radius: 99px; padding: 8px 18px; color: #fff; }
+.side .who a.logout:hover, .waiter header a.logout:hover { background: var(--vibrant-coral); border-color: var(--vibrant-coral); color: var(--ink); }
+.waiter header .who { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 800px) { .side { overflow: visible; } .side nav { flex: none; } .side .who { flex-direction: row; align-items: center; justify-content: space-between; margin-top: 0; } }

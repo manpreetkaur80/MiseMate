@@ -1,0 +1,11 @@
+:root {
+  /* The team palette. Change a colour here and every screen follows. */
+  --cerulean: #0081a7; --tropical-teal: #00afb9; --light-yellow: #fdfcdc; --soft-apricot: #fed9b7; --vibrant-coral: #f07167;
+  /* Darker cerulean, so white text stays easy to read. */
+  --cerulean-dark: #006684; --cerulean-deep: #004f66;
+  --bg: var(--light-yellow); --surface: #ffffff; --ink: #14333d; --muted: #52686f; --line: #f5ddc0;
+  --brand: var(--cerulean-dark); --brand-ink: #ffffff; --brand-soft: #ddf3f4;
+  --warn: #9a5b00; --warn-soft: #fff1d6; --danger: #a8322a; --danger-soft: #fbe5e3;
+  --radius: 10px; --shadow: 0 1px 3px rgb(0 0 0 / 0.07);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

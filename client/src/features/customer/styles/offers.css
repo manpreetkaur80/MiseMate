@@ -1,0 +1,26 @@
+.ofr-how { border-left: 3px solid var(--gold); padding-left: 12px; color: var(--soft); }
+.ofr-ny { background: var(--forest); color: var(--cream); border: 1px solid var(--gold); border-radius: 180px 180px 18px 18px; padding: 40px 20px 20px; margin-top: 24px; }
+.ofr-ny header { text-align: center; }
+.cx .ofr-ny h2 { font-size: clamp(2.4rem, 7vw, 4.4rem); color: var(--gold); margin-bottom: .2em; }
+.ofr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+.ofr-wide { grid-column: 1 / -1; }
+.ofr-card { height: 100%; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.ofr-photos { position: relative; display: flex; gap: 2px; height: 160px; }
+.ofr-photos .c-img { flex: 1; min-width: 0; height: 100%; }
+.ofr-save { position: absolute; right: 10px; bottom: 10px; background: var(--gold); color: var(--forest); font-weight: 800; border-radius: 99px; padding: 4px 12px; }
+.ofr-body { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+.ofr-note { color: var(--soft); font-size: .9rem; }
+.ofr-body ul { margin: 0 0 14px; padding-left: 18px; }
+.cx .ofr-price { margin: auto 0 0; }
+.ofr-price strong { font: 2rem var(--display); color: var(--green); margin-right: 8px; }
+.ofr-price s { color: var(--soft); }
+.ofr-deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap: 32px; margin: 0 0 12px; }
+.ofr-deals div { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+.ofr-deals dt { font: 1.2rem var(--display); }
+.ofr-deals dd { margin: 0; color: var(--soft); }
+@media (min-width: 760px) {
+  .ofr-card.is-hero { flex-direction: row; }
+  .is-hero .ofr-photos { flex: 1.4; height: auto; min-height: 300px; }
+  .is-hero .ofr-body { flex: 1; padding: 28px; }
+}
+@media (max-width: 600px) { .ofr-ny { border-radius: 60px 60px 16px 16px; padding-inline: 12px; } }

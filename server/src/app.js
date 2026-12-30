@@ -12,7 +12,12 @@ import { notFound } from './middleware/notFound.middleware.js';
 import { errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
-app.use(cors({ origin: env.clientUrl, credentials: true }));
+const allowedOrigin = env.clientUrl?.replace(/\/+$/, '');
+
+app.use(cors({
+  origin: allowedOrigin,
+  credentials: true
+}));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
